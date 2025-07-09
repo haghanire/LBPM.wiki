@@ -51,63 +51,28 @@ Visualization {
 FlowAdaptor {
 
 }
-
 ```
-where `N` and `n` will be changed for each ganglion and during the optimization the value of `ComponentAffinity` is also changed based on the value obtianed from the optimization algorithm which is `Nelder-Mead` in this Tutorial. 
+Here, `N` and `n` are adjusted for each ganglion, and during the optimization process, the value of `ComponentAffinity` is updated based on the result from the **Nelder-Mead** optimization algorithm.
 
-Since we assume that there is not flow and the conditions are stationary, the fluid properties except for surface tension coefficient (which affects the convergence rate) are not playing an important role. Therefore, regardless of the experiment data, the denisty and viscoisty ratios are set unity. Also, `timestepMax=10000` should be enough for a zero-velocity domain. However, a initial check for the minimum and maximum ganglia would be recommended. 
+Since the system is assumed to be stationary (no flow), most fluid properties — except the surface tension coefficient `alpha` (which affects convergence rate) — are not critical. Thus, density and viscosity ratios are set to unity, regardless of experimental data. The default value `timestepMax = 10000` should be sufficient for a zero-velocity domain. However, an initial check for the smallest and largest ganglia is recommended.
 
-Since, in this workflow there is only one immobile (i.e. "solid") label in the input image, `ComponentLabels = 0 ` assuming that zero is the label of the solid phase. Based on ` ComponentLabels = 0`, all voxels labeled as `0` will be assigned a wetting value of `ComponentAffinity` during the simulation. The optimization loop starts from a neutral value of `ComponentAffinity = 0` (corresponding to contact angle of 90 degree), and optimize the `ComponentAffinity` between its extreme values of `1.0`  (component A the wetting fluid) and `-1.0`  (component B the wetting fluid).
+As the input image includes only one immobile (solid) label, we set `ComponentLabels = 0`, assuming label `0` represents the solid phase. Based on this, all voxels labeled `0` will be assigned the wetting value defined by `ComponentAffinity`.
 
-After finding the optimum value of `ComponentAffinity` of a ganglion, the workflow moves to the next one untill all ganglia has been taken care of. 
+### Optimization Loop
 
+- Starts with `ComponentAffinity = 0` (corresponding to a contact angle of 90°)
+- Optimizes within its bounds:
+  - `1.0` → fluid A is the wetting fluid
+  - `-1.0` → fluid B is the wetting fluid
 
-An important variable in the`Analysis` database structure is the the `visualization_interval`. Since the last visualization data output (`save_8bit_raw = true` in the `Visualization` options) is employed for defining the error (how close is the final fluid morphology to its initial CT image), one must pay attention to choose the correct output visuallization file. 
+After determining the optimal `ComponentAffinity` for a ganglion, the workflow proceeds to the next one until all ganglia have been processed. The following figure shows the complete workflow.
 
-The workflow is written in `Python` and is available in GitHub repository of [`Wettability_multiphase`](https://github.com/haghanire/Wettability_multiphase)
-
-[Proceed to next step in tutorial](https://github.com/OPM/LBPM/wiki/LBPM-Tutorial,-Step-7.--Morphological--Initial-Conditions-for-2-phase-Flow)
-
-
-
-
+![Workflow](https://github.com/user-attachments/assets/57e81275-4855-47e0-850c-4b2dab4afb47)
 
 
+An important parameter in the `Analysis` section is `visualization_interval`. The final visualization output (`save_8bit_raw = true`) is used to evaluate how close the final fluid morphology is to the initial CT image. Hence, choosing the correct output file is crucial for accurate **error analysis**.
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+The workflow is implemented in **Python** and is available in the GitHub repository: [`Wettability_multiphase`](https://github.com/haghanire/Wettability_multiphase)
 
 [Proceed to next step in tutorial](https://github.com/OPM/LBPM/wiki/LBPM-Tutorial,-Step-7.--Morphological--Initial-Conditions-for-2-phase-Flow)
